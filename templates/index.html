@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Flask App</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        .message-box {
+            margin-top: 20px;
+        }
+        .message {
+            background: #222;
+            color: white;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            width: fit-content;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Message App</h2>
+
+    <form method="POST">
+        <input type="text" name="message" placeholder="Enter message" required>
+        <button type="submit">Send Message</button>
+    </form>
+
+    <div class="message-box">
+        {% for msg in messages %}
+            <div class="message">{{ msg }}</div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
